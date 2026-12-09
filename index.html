@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebCodecs + Canvas 2D 3D Perspective Demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+      }
+      body {
+        margin: 0;
+        background: #060913;
+        color: #e2e8f0;
+        padding: 24px;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+      }
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .cta {
+        display: inline-block;
+        padding: 9px 14px;
+        border-radius: 10px;
+        background: #22d3ee;
+        color: #082f49;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 20px;
+      }
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: #020617;
+      }
+      .panel {
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 16px;
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        color: #cbd5e1;
+      }
+      button {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        background: rgba(56, 189, 248, 0.14);
+        color: #bae6fd;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      pre {
+        margin: 0;
+        padding: 10px;
+        border-radius: 10px;
+        background: #020617;
+        font-size: 11.5px;
+        overflow-x: auto;
+        color: #a5f3fc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div>
+          <h1>WebCodecs + Canvas 2D 3D Perspective Demo</h1>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #94a3b8;">
+            Zero-WebGL unified offscreen 3D mesh projection + H.264 VideoEncoder fallback probe
+          </p>
+        </div>
+        <a class="cta" href="https://xbtsc.com/launchreel/?ref=github_webcodecs" target="_blank" rel="noopener">
+          Try Full Studio (LaunchReel) →
+        </a>
+      </div>
+
+      <div class="grid">
+        <canvas id="stage" width="960" height="540"></canvas>
+        <aside class="panel">
+          <label>
+            Pitch (<span id="pitch-val">8</span>°)
+            <input id="pitch" type="range" min="-20" max="20" value="8" />
+          </label>
+          <label>
+            Yaw (<span id="yaw-val">-14</span>°)
+            <input id="yaw" type="range" min="-24" max="24" value="-14" />
+          </label>
+          <label>
+            Grid Subdivision (<span id="grid-val">8</span>×10)
+            <input id="grid" type="range" min="2" max="16" value="8" />
+          </label>
+          <button id="probe-btn" type="button">Run WebCodecs H.264 Probe</button>
+          <pre id="probe-out">Click "Run WebCodecs H.264 Probe" to inspect VideoEncoder.isConfigSupported()...</pre>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

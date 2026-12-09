@@ -1,0 +1,15 @@
+{
+  "name": "webcodecs-3d-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal browser-native Canvas 2D 3D perspective mesh projection + WebCodecs H.264 fallback probe demo.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
