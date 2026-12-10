@@ -1,13 +1,13 @@
 # webcodecs-3d-demo
 
-Minimal, zero-dependency browser demo showcasing two core building blocks from **[LaunchReel](https://xbtsc.com/launchreel/?ref=github_webcodecs)**:
+Minimal, zero-dependency browser demo showcasing two core building blocks from **[LaunchReel](https://suyuelab.com/launchreel/?ref=github_webcodecs)**:
 
 1. **Zero-WebGL Unified 3D Perspective Projection (`src/perspective3d.js`)** — Composites rounded window chrome, content, anchored callouts, and 1px glass borders onto a single offscreen canvas before projecting onto a subdivided triangle mesh (eliminating 3D corner seam drift and working in restricted/headless environments without WebGL2).
 2. **WebCodecs H.264 Fallback Probe (`src/encoderProbe.js`)** — Probes `VideoEncoder.isConfigSupported()` across `prefer-hardware` → `no-preference` (High → Main H.264 profiles) so exports never crash on VMs, older laptops, or software-rendered browsers.
 
-👉 **Try the full studio online (free 720p30 local MP4 export, no sign-up):** **[LaunchReel Studio](https://xbtsc.com/launchreel/?ref=github_webcodecs)**
+👉 **Try the full studio online (free 720p30 local MP4 export, no sign-up):** **[LaunchReel Studio](https://suyuelab.com/launchreel/?ref=github_webcodecs)**
 
-📖 **Deep-Dive Architecture Article:** **[How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio in Pure Browser JS](https://xbtsc.com/blog/webcodecs-3d-demo-studio/)**
+📖 **Deep-Dive Architecture Article:** **[How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio in Pure Browser JS](https://suyuelab.com/blog/webcodecs-3d-demo-studio/)**
 
 ---
 
