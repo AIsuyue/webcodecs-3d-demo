@@ -1,29 +1,30 @@
 # webcodecs-3d-demo
 
-Minimal, zero-dependency browser demo showcasing two core building blocks from **[LaunchReel](https://suyuelab.com/launchreel/?ref=github_webcodecs)**:
+**Zero-WebGL, zero-upload browser 3D screen recorder & 720p30 MP4 studio** — MIT licensed, runs 100% locally in your browser using Canvas 2D + WebCodecs + `mediabunny`.
 
-1. **Zero-WebGL Unified 3D Perspective Projection (`src/perspective3d.js`)** — Composites rounded window chrome, content, anchored callouts, and 1px glass borders onto a single offscreen canvas before projecting onto a subdivided triangle mesh (eliminating 3D corner seam drift and working in restricted/headless environments without WebGL2).
-2. **WebCodecs H.264 Fallback Probe (`src/encoderProbe.js`)** — Probes `VideoEncoder.isConfigSupported()` across `prefer-hardware` → `no-preference` (High → Main H.264 profiles) so exports never crash on VMs, older laptops, or software-rendered browsers.
+![Before & After 3D Screen Recording Comparison](./assets/demo-comparison.gif)
 
-👉 **Try the full studio online (free 720p30 local MP4 export, no sign-up):** **[LaunchReel Studio](https://suyuelab.com/launchreel/?ref=github_webcodecs)**
-
-📖 **Deep-Dive Architecture Article:** **[How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio in Pure Browser JS](https://suyuelab.com/blog/webcodecs-3d-demo-studio/)**
+👉 **Live Demo (GitHub Pages, no sign-up):** **[https://aisuyue.github.io/webcodecs-3d-demo/](https://aisuyue.github.io/webcodecs-3d-demo/)**
 
 ---
 
-## Architecture Highlights
+## Features (100% Local, MIT)
 
-- **Why unified offscreen compositing?** Projecting window borders, video frames, and callouts separately causes floating-point seam gaps under steep 3D pitch/yaw angles. Compositing into a single offscreen canvas first keeps everything pixel-locked.
-- **Why probe `VideoEncoder.isConfigSupported()`?** Hardcoding `hardwareAcceleration: 'prefer-hardware'` throws immediately on machines without hardware H.264 encoders. Ordered fallback (`HW` → `Auto-SW`) guarantees graceful execution everywhere.
+- **Browser Screen Capture (`getDisplayMedia`)** — Record your screen or tab directly in the browser with live 3D preview.
+- **Local Video Import** — Drag & drop `.mp4`, `.webm`, or `.mov` recordings (up to 60s) with zero server uploads.
+- **Zero-WebGL 3D Perspective Compositor (`src/perspective3d.js`, `src/compositor.js`)** — Adjust Pitch, Yaw, Orbit Sway, Aurora Wallpapers, Window Frame (`macOS Browser`, `Clean Rounded`, `None`), Padding, and Grid Subdivision.
+- **Real 720p30 Local MP4 Export (`src/exporter.js`)** — Encodes `1280×720` @ `30fps` H.264 MP4 locally via WebCodecs + `mediabunny` (`CanvasSource` + `Mp4OutputFormat`).
+- **WebCodecs H.264 Fallback Probe (`src/encoderProbe.js`)** — Probes `VideoEncoder.isConfigSupported()` across `prefer-hardware` → `no-preference` (High → Main H.264 profiles) so exports work cleanly on laptops, VMs, and headless browsers.
 
-## Production Benchmarks (LaunchReel R5 Audit)
+---
 
-Measured in isolated headless Chrome on a 9-second real SaaS screen recording (original audio + BGM + 3D perspective + anchored callouts, zero `ffmpeg.wasm`, zero server uploads):
+## How It Works
 
-| Export Preset | Resolution & FPS | Render Time | Output Size | Codecs |
-| :--- | :--- | :--- | :--- | :--- |
-| **Free** | `1280×720` @ `30fps` | **14.6s** | `3.60 MB` (`3,771,292 B`) | H.264 + AAC 48kHz |
-| **Pro** | `1920×1080` @ `60fps` | **45.4s** | `7.28 MB` (`7,630,366 B`) | H.264 + AAC 48kHz |
+1. **Unified Offscreen Compositing**: Instead of projecting window borders, video frames, and chrome bars separately (which causes floating-point seam gaps under steep 3D angles), everything is composited onto a single offscreen canvas first, then projected onto a subdivided 3D triangle mesh with `0.55px` polygon expansion.
+2. **Hardware → Software Encoder Fallback**: Hardcoding `hardwareAcceleration: 'prefer-hardware'` throws immediately on machines without hardware H.264 encoders. Probing `VideoEncoder.isConfigSupported()` in priority order guarantees graceful execution everywhere.
+3. **Zero-Server Muxing**: Frames are stepped monotonically via `mediabunny` `CanvasSink` and muxed in-memory with `Mp4OutputFormat({ fastStart: 'in-memory' })`.
+
+---
 
 ## Quick Start
 
@@ -32,9 +33,17 @@ npm install
 npm run dev
 ```
 
-## Suggested GitHub Topics
+Build for production / GitHub Pages:
 
-`webcodecs` · `canvas-2d` · `screen-recorder` · `product-demo` · `screen-studio-alternative`
+```bash
+npm run build
+```
+
+---
+
+## Looking for a Hosted Version with 1080p60 & Timeline Editing?
+
+If you want a hosted, zero-setup studio with **1080p60 export, multi-keyframe zoom timeline, 0.5x–4x speed ramps, anchored callouts, and original audio + BGM mixing**, check out **[LaunchReel](https://suyuelab.com/launchreel/?ref=github_oss)** (built on this engine; deep-dive architecture writeup: [How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio](https://suyuelab.com/blog/webcodecs-3d-demo-studio/)).
 
 ## License
 
