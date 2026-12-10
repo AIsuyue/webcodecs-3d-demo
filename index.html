@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebCodecs 3D Screen Recorder &amp; Local 720p MP4 Studio (MIT)</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #060913;
+        color: #e2e8f0;
+        padding: 20px;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        gap: 18px;
+      }
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(34, 211, 238, 0.14);
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        color: #67e8f9;
+        font-weight: 600;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      button,
+      .btn-like {
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(15, 23, 42, 0.85);
+        color: #e2e8f0;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      button:hover,
+      .btn-like:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: #22d3ee;
+        color: #082f49;
+        border-color: transparent;
+      }
+      .btn-danger {
+        background: rgba(244, 63, 94, 0.18);
+        border-color: rgba(244, 63, 94, 0.55);
+        color: #fda4af;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 18px;
+        align-items: start;
+      }
+      @media (max-width: 920px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .stage-col {
+        display: grid;
+        gap: 12px;
+      }
+      .stage-wrap {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: #020617;
+      }
+      .stage-wrap.dragover {
+        border-color: #22d3ee;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35);
+      }
+      canvas#stage {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .playback-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      .playback-bar input[type='range'] {
+        flex: 1;
+      }
+      .panel {
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 16px;
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+      .section-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 12.5px;
+        color: #cbd5e1;
+      }
+      input[type='text'],
+      select {
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: #020617;
+        color: #e2e8f0;
+        font-size: 12.5px;
+      }
+      .row-inline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .progress-box {
+        display: grid;
+        gap: 6px;
+        padding: 10px;
+        border-radius: 10px;
+        background: #020617;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        font-size: 12px;
+      }
+      .progress-track {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.2);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #22d3ee;
+        transition: width 0.12s linear;
+      }
+      pre {
+        margin: 0;
+        padding: 10px;
+        border-radius: 10px;
+        background: #020617;
+        font-size: 11px;
+        overflow-x: auto;
+        color: #a5f3fc;
+        max-height: 150px;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      footer a {
+        color: #67e8f9;
+        text-decoration: none;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CvhNlhXs.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div>
+          <h1>
+            WebCodecs 3D Screen Studio
+            <span class="badge">MIT · 100% Local</span>
+          </h1>
+          <p style="margin: 4px 0 0; font-size: 13px; color: #94a3b8;">
+            Zero-WebGL Canvas 2D 3D perspective recorder &amp; 720p30 MP4 exporter — no sign-up, zero server uploads.
+          </p>
+        </div>
+        <div class="toolbar">
+          <button id="record-btn" type="button">⏺ Record Screen</button>
+          <label class="btn-like" style="cursor: pointer;">
+            📁 Import Video
+            <input id="file-input" type="file" accept="video/mp4,video/webm,video/quicktime" hidden />
+          </label>
+          <button id="demo-btn" type="button">✨ Built-in Demo</button>
+          <button id="export-btn" class="btn-primary" type="button">⬇ Export 720p30 MP4</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="stage-col">
+          <div id="stage-wrap" class="stage-wrap">
+            <canvas id="stage" width="1280" height="720"></canvas>
+          </div>
+          <div class="playback-bar">
+            <button id="play-btn" type="button" style="padding: 5px 10px;">⏸ Pause</button>
+            <span id="time-label">0.0s / 8.0s</span>
+            <input id="scrubber" type="range" min="0" max="8" step="0.05" value="0" />
+            <span id="source-label">Source: Built-in Demo</span>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div class="section-title">3D Camera</div>
+          <label>
+            Pitch (<span id="pitch-val">8</span>°)
+            <input id="pitch" type="range" min="-20" max="20" value="8" />
+          </label>
+          <label>
+            Yaw (<span id="yaw-val">-14</span>°)
+            <input id="yaw" type="range" min="-24" max="24" value="-14" />
+          </label>
+          <label>
+            Grid Subdivision (<span id="grid-val">8</span>×10)
+            <input id="grid" type="range" min="4" max="16" value="8" />
+          </label>
+          <label class="row-inline" style="display: flex;">
+            <span>Orbit Sway Animation</span>
+            <input id="orbit-sway" type="checkbox" checked />
+          </label>
+
+          <div class="section-title">Stage &amp; Frame</div>
+          <label>
+            Wallpaper
+            <select id="wallpaper">
+              <option value="midnight">Midnight Cyan</option>
+              <option value="emerald">Emerald Studio</option>
+              <option value="violet">Violet Dusk</option>
+              <option value="slate">Warm Slate</option>
+            </select>
+          </label>
+          <label>
+            Window Frame
+            <select id="window-frame">
+              <option value="macos">macOS Browser</option>
+              <option value="clean">Clean Rounded</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>
+            Address Bar Text
+            <input id="address-text" type="text" value="app.yourproduct.com" maxlength="48" />
+          </label>
+          <label>
+            Padding (<span id="pad-val">10</span>%)
+            <input id="padding" type="range" min="4" max="18" value="10" />
+          </label>
+
+          <div class="progress-box">
+            <div class="row-inline">
+              <span id="export-status">Ready for 720p30 MP4 export</span>
+              <button id="cancel-export-btn" type="button" style="display: none; padding: 3px 8px; font-size: 11px;">
+                Cancel
+              </button>
+            </div>
+            <div class="progress-track">
+              <div id="export-progress" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <button id="probe-btn" type="button">Run WebCodecs H.264 Probe</button>
+          <pre id="probe-out">Click "Run WebCodecs H.264 Probe" to inspect VideoEncoder.isConfigSupported()...</pre>
+        </aside>
+      </div>
+
+      <footer>
+        <span>MIT License · Open-source WebCodecs + Canvas 2D 3D Compositor</span>
+        <span>
+          Need 1080p60, speed ramps, anchored callouts &amp; audio mixing?
+          <a href="https://suyuelab.com/launchreel/?ref=github_oss" target="_blank" rel="noopener">
+            Try LaunchReel Online →
+          </a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
