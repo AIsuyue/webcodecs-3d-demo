@@ -1,10 +1,24 @@
 # webcodecs-3d-demo
 
-**Zero-WebGL, zero-upload browser 3D screen recorder & 720p30 MP4 studio** — MIT licensed, runs 100% locally in your browser using Canvas 2D + WebCodecs + `mediabunny`.
+**Zero-WebGL, zero-upload browser 3D screen recorder & 720p30 MP4 studio** — MIT-licensed reference engine powered by Canvas 2D, WebCodecs, and `mediabunny`, running 100% locally in your browser.
+
+[![LaunchReel Live Demo](https://img.shields.io/badge/Live_Demo-LaunchReel_Studio-2563eb?style=for-the-badge)](https://suyuelab.com/launchreel/?ref=github_oss_readme)
+[![OSS Sandbox](https://img.shields.io/badge/OSS_Sandbox-GitHub_Pages-0f172a?style=for-the-badge)](https://aisuyue.github.io/webcodecs-3d-demo/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](./LICENSE)
 
 ![Before & After 3D Screen Recording Comparison](./assets/demo-comparison.gif)
 
-👉 **Live Demo (GitHub Pages, no sign-up):** **[https://aisuyue.github.io/webcodecs-3d-demo/](https://aisuyue.github.io/webcodecs-3d-demo/)**
+---
+
+## Architecture Comparison: 100% Local WebCodecs vs. Cloud Transcoding
+
+| Dimension | 100% Local WebCodecs (`webcodecs-3d-demo` / LaunchReel) | Cloud Transcoding / Server FFmpeg |
+| :--- | :--- | :--- |
+| **Privacy & Data** | **Zero upload** — raw screen recordings never leave your device | Must upload full-resolution video to third-party servers |
+| **Encoding Pipeline** | Hardware-accelerated `VideoEncoder` (H.264) + `mediabunny` in-memory MP4 muxing | Server-side FFmpeg worker queues, storage buckets, and CDN egress |
+| **3D Perspective** | Pure Canvas 2D subdivided triangle mesh (`0.55px` expansion, no WebGL context limits) | Heavy headless Chromium / WebGL / Puppeteer server rendering |
+| **Startup & Cost** | Instant client-side export, **$0 server compute** | Queue wait times + per-minute cloud transcoding bills |
+| **Fallback Resilience** | Probes `prefer-hardware` → `no-preference` (High → Main H.264) automatically | Tied to fixed server GPU/CPU instance profiles |
 
 ---
 
@@ -26,24 +40,32 @@
 
 ---
 
-## Quick Start
+## Local Development
+
+**Requirements:** Node.js 18+ and a browser with WebCodecs support (Chrome 94+, Edge 94+, or Safari 16.4+).
 
 ```bash
+git clone https://github.com/AIsuyue/webcodecs-3d-demo.git
+cd webcodecs-3d-demo
 npm install
 npm run dev
 ```
 
-Build for production / GitHub Pages:
+Build for production / static hosting:
 
 ```bash
 npm run build
+npm run preview
 ```
 
 ---
 
-## Looking for a Hosted Version with 1080p60 & Timeline Editing?
+## Full Studio: LaunchReel
 
-If you want a hosted, zero-setup studio with **1080p60 export, multi-keyframe zoom timeline, 0.5x–4x speed ramps, anchored callouts, and original audio + BGM mixing**, check out **[LaunchReel](https://suyuelab.com/launchreel/?ref=github_oss)** (built on this engine; deep-dive architecture writeup: [How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio](https://suyuelab.com/blog/webcodecs-3d-demo-studio/)).
+Need **1080p60 export, multi-keyframe zoom timeline, 0.5x–4x speed ramps, anchored callouts, and original audio + BGM mixing**? Try the hosted studio built on this engine:
+
+- **[LaunchReel Live Demo](https://suyuelab.com/launchreel/?ref=github_oss_readme)**
+- Architecture deep-dive: [How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio](https://suyuelab.com/blog/webcodecs-3d-demo-studio/)
 
 ## License
 
