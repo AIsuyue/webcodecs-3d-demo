@@ -6,6 +6,8 @@
 [![OSS Sandbox](https://img.shields.io/badge/OSS_Sandbox-GitHub_Pages-0f172a?style=for-the-badge)](https://aisuyue.github.io/webcodecs-3d-demo/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](./LICENSE)
 
+![LaunchReel 3D Studio Workspace — Browser-Side WebCodecs Screen Recorder](https://suyuelab.com/launchreel/launchreel-studio-workspace.webp)
+
 ![Before & After 3D Screen Recording Comparison](./assets/demo-comparison.gif)
 
 ---
@@ -64,8 +66,11 @@ npm run preview
 
 Need **1080p60 export, multi-keyframe zoom timeline, 0.5x–4x speed ramps, anchored callouts, and original audio + BGM mixing**? Try the hosted studio built on this engine:
 
+![LaunchReel Pro 1080p60 3D Export](https://suyuelab.com/launchreel/launchreel-pro-3d-export.webp)
+
 - **[LaunchReel Live Demo](https://suyuelab.com/launchreel/?ref=github_oss_readme)**
-- Architecture deep-dive: [How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio](https://suyuelab.com/blog/webcodecs-3d-demo-studio/)
+- Architecture deep-dive: [How We Built a Zero-WebGL, Zero-FFmpeg 3D Screen Demo Studio](https://suyuelab.com/blog/webcodecs-3d-demo-studio/?ref=github_oss_readme)
+- Engineering guide: [Browser-Side WebCodecs MP4 Export: Encoder Fallback, Backpressure & Memory Control](https://suyuelab.com/blog/webcodecs-mp4-export-in-browser/?ref=github_oss_readme)
 
 ## License
 
