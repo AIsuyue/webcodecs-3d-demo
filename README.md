@@ -62,6 +62,59 @@ npm run preview
 
 ---
 
+## Minimal Plug-and-Play WebCodecs MP4 Export Snippet
+
+If you only need the core browser-side Canvas-to-MP4 export loop (without FFmpeg WASM), import [`probeAllEncoderCandidates`](./src/encoderProbe.js) and [`export720pMp4`](./src/exporter.js) or wire `mediabunny` + `VideoEncoder` directly:
+
+```js
+import { BufferTarget, CanvasSource, Mp4OutputFormat, Output } from 'mediabunny';
+import { probeAllEncoderCandidates } from './src/encoderProbe.js';
+
+export async function exportCanvasToMp4(canvas, { width = 1280, height = 720, fps = 30, frames = 90, drawFrame }) {
+  const probe = await probeAllEncoderCandidates({ width, height, bitrate: 4_000_000, framerate: fps });
+  if (!probe.selected) throw new Error('No supported H.264 VideoEncoder profile found.');
+
+  const target = new BufferTarget();
+  const output = new Output({
+    format: new Mp4OutputFormat({ fastStart: 'in-memory' }),
+    target,
+  });
+
+  const videoSource = new CanvasSource(canvas, {
+    codec: 'avc',
+    bitrate: 4_000_000,
+    hardwareAcceleration: probe.selected.hardwareAcceleration,
+  });
+
+  output.addVideoTrack(videoSource, { frameRate: fps });
+  await output.start();
+
+  for (let i = 0; i < frames; i++) {
+    drawFrame(i / fps);
+    await videoSource.add(i / fps, 1 / fps);
+  }
+
+  videoSource.close();
+  await output.finalize();
+  return new Blob([target.buffer], { type: 'video/mp4' });
+}
+```
+
+---
+
+## FAQ
+
+**Why does `VideoEncoder` fail on some laptops or VMs when `prefer-hardware` is hardcoded?**  
+Machines without hardware H.264 encoders (older laptops, Linux VMs, headless CI) reject `prefer-hardware` immediately. `probeAllEncoderCandidates()` checks High (`avc1.64002a`) → Main (`avc1.4d002a`) across `prefer-hardware` → `no-preference` so encoding falls back cleanly to software.
+
+**Why Canvas 2D subdivided triangle mesh instead of WebGL?**  
+Zero WebGL context-loss issues across tabs, predictable memory usage, and deterministic frame stepping during offline `VideoEncoder` export.
+
+**Does any video data leave the user's browser?**  
+No. Capture, 3D compositing, H.264 encoding, and MP4 muxing all run 100% locally in the browser tab.
+
+---
+
 ## Full Studio: LaunchReel
 
 Need **1080p60 export, multi-keyframe zoom timeline, 0.5x–4x speed ramps, anchored callouts, and original audio + BGM mixing**? Try the hosted studio built on this engine:
